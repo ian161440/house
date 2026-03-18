@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>房源详情测试</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <main>
+            <section class="property-detail">
+                <div class="landlord-info">
+                    <h3>房东信息</h3>
+                    <div class="landlord-actions">
+                        <button class="btn btn-primary" onclick="testContactLandlord()">联系房东</button>
+                        <button class="btn btn-secondary" onclick="testSendMessage()">发送消息</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 消息弹窗 -->
+    <div id="message-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>发送消息给房东</h3>
+                <button class="close-btn" onclick="closeMessageModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="message-form">
+                    <div class="form-group">
+                        <label>消息内容</label>
+                        <textarea id="message-content" rows="4" placeholder="请输入您的消息..." required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">发送</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeMessageModal()">取消</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // 模拟房东数据
+    const currentLandlord = {
+        username: 'landlord1',
+        phone: '13800138000',
+        email: 'landlord1@xiaoyu.com'
+    };
+
+    // 测试联系房东 - 显示联系方式，不打开弹窗
+    function testContactLandlord() {
+        console.log('testContactLandlord 被调用');
+        alert(`请通过以下方式联系房东：\n\n电话：${currentLandlord.phone}\n邮箱：${currentLandlord.email}\n\n或者点击"发送消息"按钮发送在线消息`);
+    }
+
+    // 测试发送消息 - 打开弹窗
+    function testSendMessage() {
+        console.log('testSendMessage 被调用');
+        document.getElementById('message-modal').classList.remove('hidden');
+    }
+
+    // 关闭消息弹窗
+    function closeMessageModal() {
+        console.log('closeMessageModal 被调用');
+        document.getElementById('message-modal').classList.add('hidden');
+        document.getElementById('message-content').value = '';
+    }
+
+    // 页面加载时显示日志
+    window.addEventListener('load', function() {
+        console.log('测试房源详情页加载完成');
+        console.log('currentLandlord:', currentLandlord);
+    });
+    </script>
+</body>
+</html>

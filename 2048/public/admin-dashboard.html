@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员后台 - 小鱼租房</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/admin-dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1>🐟 小鱼租房 - 管理员后台</h1>
+                <div class="user-info">
+                    <span id="user-name">管理员</span>
+                    <button class="btn btn-secondary" onclick="logout()">退出登录</button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="dashboard-nav">
+            <ul>
+                <li><a href="#dashboard" class="nav-link active" onclick="showDashboardSection('dashboard')">控制台</a></li>
+                <li><a href="#users" class="nav-link" onclick="showDashboardSection('users')">用户管理</a></li>
+                <li><a href="#properties" class="nav-link" onclick="showDashboardSection('properties')">房源审核</a></li>
+                <li><a href="#announcements" class="nav-link" onclick="showDashboardSection('announcements')">公告管理</a></li>
+            </ul>
+        </nav>
+
+        <main class="dashboard-main">
+            <!-- 控制台 -->
+            <section id="dashboard" class="dashboard-section">
+                <h2>控制台</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>总用户数</h3>
+                        <p class="stat-number" id="total-users">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>房东数量</h3>
+                        <p class="stat-number" id="landlord-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>租客数量</h3>
+                        <p class="stat-number" id="tenant-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>待审核房源</h3>
+                        <p class="stat-number" id="pending-properties">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 用户管理 -->
+            <section id="users" class="dashboard-section hidden">
+                <h2>用户管理</h2>
+                <div class="user-controls">
+                    <div class="search-bar">
+                        <input type="text" id="user-search" placeholder="搜索用户名或邮箱">
+                        <select id="user-role-filter">
+                            <option value="">全部角色</option>
+                            <option value="landlord">房东</option>
+                            <option value="tenant">租客</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="searchUsers()">搜索</button>
+                    </div>
+                </div>
+                <div class="user-table-container">
+                    <table class="user-table">
+                        <thead>
+                            <tr>
+                                <th>用户名</th>
+                                <th>邮箱</th>
+                                <th>角色</th>
+                                <th>注册时间</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="users-pagination"></div>
+            </section>
+
+            <!-- 房源审核 -->
+            <section id="properties" class="dashboard-section hidden">
+                <h2>房源审核</h2>
+                <div class="property-controls">
+                    <div class="filter-tabs">
+                        <button class="tab-btn active" onclick="filterProperties('pending')">待审核</button>
+                        <button class="tab-btn" onclick="filterProperties('approved')">已通过</button>
+                        <button class="tab-btn" onclick="filterProperties('rejected')">已拒绝</button>
+                        <button class="tab-btn" onclick="filterProperties('all')">全部</button>
+                    </div>
+                </div>
+                <div class="properties-list" id="properties-list"></div>
+            </section>
+
+            <!-- 公告管理 -->
+            <section id="announcements" class="dashboard-section hidden">
+                <h2>公告管理</h2>
+                <div class="announcement-controls">
+                    <button class="btn btn-primary" onclick="openAnnouncementModal()">发布公告</button>
+                </div>
+                <div class="announcements-list" id="announcements-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 房源审核弹窗 -->
+    <div id="property-review-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>房源审核</h3>
+                <button class="close-btn" onclick="closePropertyModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="property-review-content"></div>
+                <div class="review-actions">
+                    <button class="btn btn-success" onclick="approveProperty()">通过</button>
+                    <button class="btn btn-danger" onclick="rejectProperty()">拒绝</button>
+                    <button class="btn btn-secondary" onclick="closePropertyModal()">取消</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 公告发布弹窗 -->
+    <div id="announcement-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="announcement-modal-title">发布公告</h3>
+                <button class="close-btn" onclick="closeAnnouncementModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="announcement-form">
+                    <div class="form-group">
+                        <label>公告标题</label>
+                        <input type="text" id="announcement-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>公告内容</label>
+                        <textarea id="announcement-content" rows="6" required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">发布</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeAnnouncementModal()">取消</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

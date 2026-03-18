@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>房东后台 - 小鱼租房</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1>🐟 小鱼租房 - 房东后台</h1>
+                <div class="user-info">
+                    <span id="user-name">房东</span>
+                    <button class="btn btn-secondary" onclick="logout()">退出登录</button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="dashboard-nav">
+            <ul>
+                <li><a href="#dashboard" class="nav-link active" onclick="showDashboardSection('dashboard')">控制台</a></li>
+                <li><a href="#publish" class="nav-link" onclick="showDashboardSection('publish')">发布房源</a></li>
+                <li><a href="#properties" class="nav-link" onclick="showDashboardSection('properties')">我的房源</a></li>
+                <li><a href="#messages" class="nav-link" onclick="showDashboardSection('messages')">消息</a></li>
+                <li><a href="#announcements" class="nav-link" onclick="showDashboardSection('announcements')">公告</a></li>
+            </ul>
+        </nav>
+
+        <main class="dashboard-main">
+            <!-- 控制台 -->
+            <section id="dashboard" class="dashboard-section">
+                <h2>控制台</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>总房源数</h3>
+                        <p class="stat-number" id="total-properties">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>待审核房源</h3>
+                        <p class="stat-number" id="pending-properties">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>已发布房源</h3>
+                        <p class="stat-number" id="published-properties">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>未读消息</h3>
+                        <p class="stat-number" id="unread-messages">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 发布房源 -->
+            <section id="publish" class="dashboard-section hidden">
+                <h2>发布房源</h2>
+                <form id="publish-form" class="publish-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>房源标题 *</label>
+                            <input type="text" id="property-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label>详细地址 *</label>
+                            <input type="text" id="property-address" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>月租金 (元) *</label>
+                            <input type="number" id="property-price" required>
+                        </div>
+                        <div class="form-group">
+                            <label>押金 (元) *</label>
+                            <input type="number" id="property-deposit" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>租房类型 *</label>
+                            <select id="rent-type" required>
+                                <option value="">请选择</option>
+                                <option value="entire">整租</option>
+                                <option value="shared">合租</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>租期 *</label>
+                            <select id="rent-period" required>
+                                <option value="">请选择</option>
+                                <option value="short">短租</option>
+                                <option value="long">长租</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>付款方式 *</label>
+                            <select id="payment-method" required>
+                                <option value="">请选择</option>
+                                <option value="monthly">月付</option>
+                                <option value="quarterly">季付</option>
+                                <option value="yearly">年付</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>获取位置</label>
+                            <button type="button" class="btn btn-secondary" onclick="getCurrentLocation()">获取当前位置</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>设施</label>
+                        <div class="facilities-grid">
+                            <label class="facility-item">
+                                <input type="checkbox" name="facilities" value="washingMachine">
+                                <span>洗衣机</span>
+                            </label>
+                            <label class="facility-item">
+                                <input type="checkbox" name="facilities" value="refrigerator">
+                                <span>冰箱</span>
+                            </label>
+                            <label class="facility-item">
+                                <input type="checkbox" name="facilities" value="airConditioner">
+                                <span>空调</span>
+                            </label>
+                            <label class="facility-item">
+                                <input type="checkbox" name="facilities" value="naturalGas">
+                                <span>天然气</span>
+                            </label>
+                            <label class="facility-item">
+                                <input type="checkbox" name="facilities" value="broadband">
+                                <span>宽带</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>独立浴室</label>
+                            <label class="switch">
+                                <input type="checkbox" id="independent-bathroom">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>独立厕所</label>
+                            <label class="switch">
+                                <input type="checkbox" id="independent-toilet">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>附近交通</label>
+                        <div id="transport-list">
+                            <div class="transport-item">
+                                <select name="transport-type">
+                                    <option value="subway">地铁</option>
+                                    <option value="bus">公交</option>
+                                </select>
+                                <input type="text" name="transport-name" placeholder="站名">
+                                <input type="text" name="transport-distance" placeholder="距离">
+                                <button type="button" class="btn btn-secondary" onclick="addTransportItem()">添加</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>房源照片</label>
+                        <div class="image-upload">
+                            <input type="file" id="property-images" multiple accept="image/*">
+                            <div class="image-preview" id="image-preview"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>备注说明</label>
+                        <textarea id="property-description" rows="4" placeholder="请输入房源的详细描述..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">发布房源</button>
+                        <button type="reset" class="btn btn-secondary">重置</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- 我的房源 -->
+            <section id="properties" class="dashboard-section hidden">
+                <h2>我的房源</h2>
+                <div id="properties-list" class="properties-grid"></div>
+            </section>
+
+            <!-- 消息 -->
+            <section id="messages" class="dashboard-section hidden">
+                <h2>消息</h2>
+                <div id="messages-container">
+                    <div class="messages-list" id="messages-list"></div>
+                    <div class="message-detail" id="message-detail">
+                        <h3>选择一个对话查看详情</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 公告 -->
+            <section id="announcements" class="dashboard-section hidden">
+                <h2>系统公告</h2>
+                <div id="announcements-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/landlord-dashboard.js"></script>
+</body>
+</html>

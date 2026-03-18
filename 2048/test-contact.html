@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>联系房东测试</title>
+</head>
+<body>
+    <h1>联系房东功能测试</h1>
+    
+    <button onclick="testContact()">测试联系房东</button>
+    <button onclick="checkLandlord()">检查 currentLandlord</button>
+    
+    <div id="result"></div>
+    
+    <script>
+    // 模拟房东数据
+    const currentLandlord = {
+        username: 'landlord1',
+        phone: '13800138000',
+        email: 'landlord1@xiaoyu.com',
+        avatar: '/images/default-avatar.png'
+    };
+    
+    function testContact() {
+        alert(`请通过以下方式联系房东：\n\n电话：${currentLandlord.phone || '暂无'}\n邮箱：${currentLandlord.email || '暂无'}\n\n或者点击"发送消息"按钮发送在线消息`);
+    }
+    
+    function checkLandlord() {
+        document.getElementById('result').innerHTML = 
+            'currentLandlord: ' + JSON.stringify(currentLandlord, null, 2);
+    }
+    
+    // 页面加载时显示
+    window.onload = function() {
+        checkLandlord();
+    };
+    </script>
+</body>
+</html>

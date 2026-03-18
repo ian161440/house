@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>简单测试</title>
+</head>
+<body>
+    <h1>简单登录测试</h1>
+    
+    <button onclick="testLogin()">点击测试登录</button>
+    
+    <div id="result"></div>
+    
+    <script>
+    function testLogin() {
+        console.log('按钮被点击了！');
+        document.getElementById('result').innerHTML = '开始测试...';
+        
+        fetch('/api/auth/login', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                username: 'admin',
+                password: '123456',
+                role: 'admin'
+            })
+        })
+        .then(response => {
+            console.log('响应状态:', response.status);
+            return response.json();
+        })
+        .then(data => {
+            console.log('响应数据:', data);
+            document.getElementById('result').innerHTML = 
+                '结果: ' + JSON.stringify(data, null, 2);
+        })
+        .catch(error => {
+            console.error('错误:', error);
+            document.getElementById('result').innerHTML = 
+                '错误: ' + error.message;
+        });
+    }
+    
+    // 页面加载时测试
+    window.addEventListener('load', function() {
+        console.log('页面加载完成');
+        document.getElementById('result').innerHTML = '页面已加载，点击按钮测试';
+    });
+    </script>
+</body>
+</html>

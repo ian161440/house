@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小鱼租房 - 首页</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <h1>🐟 小鱼租房</h1>
+                </div>
+                <div class="nav-menu">
+                    <a href="#home" class="nav-link active">首页</a>
+                    <a href="#search" class="nav-link">找房</a>
+                    <a href="#login" class="nav-link">登录</a>
+                    <a href="#register" class="nav-link">注册</a>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <section id="home" class="hero">
+                <div class="hero-content">
+                    <h2>找到您理想的家</h2>
+                    <p>小鱼租房，让租房更简单</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="showPage('search')">开始找房</button>
+                        <button class="btn btn-secondary" onclick="showPage('landlord-register')">发布房源</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="search" class="search-section hidden">
+                <div class="search-container">
+                    <h2>搜索房源</h2>
+                    <div class="search-form">
+                        <div class="form-group">
+                            <label>位置</label>
+                            <input type="text" id="search-location" placeholder="输入地址或地标">
+                        </div>
+                        <div class="form-group">
+                            <label>距离范围</label>
+                            <select id="distance-range">
+                                <option value="1">1公里内</option>
+                                <option value="3">3公里内</option>
+                                <option value="5">5公里内</option>
+                                <option value="10">10公里内</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>价格范围</label>
+                            <input type="number" id="min-price" placeholder="最低价格">
+                            <span>-</span>
+                            <input type="number" id="max-price" placeholder="最高价格">
+                        </div>
+                        <div class="form-group">
+                            <label>租房类型</label>
+                            <select id="rent-type">
+                                <option value="">全部</option>
+                                <option value="entire">整租</option>
+                                <option value="shared">合租</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>租期</label>
+                            <select id="rent-period">
+                                <option value="">全部</option>
+                                <option value="short">短租</option>
+                                <option value="long">长租</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="searchProperties()">搜索</button>
+                    </div>
+                    <div id="search-results" class="search-results"></div>
+                </div>
+            </section>
+
+            <section id="login" class="auth-section hidden">
+                <div class="auth-container">
+                    <h2>登录</h2>
+                    <form id="login-form" class="auth-form">
+                        <div class="form-group">
+                            <label>账号</label>
+                            <input type="text" id="login-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>密码</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label>用户类型</label>
+                            <select id="login-role" required>
+                                <option value="">请选择</option>
+                                <option value="tenant">租客</option>
+                                <option value="landlord">房东</option>
+                                <option value="admin">管理员</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">登录</button>
+                    </form>
+                    <p>还没有账号？<a href="/register.html">立即注册</a></p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

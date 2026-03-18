@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>简单调试</title>
+</head>
+<body>
+    <h1>简单调试页面</h1>
+    
+    <button onclick="test1()">测试1 - 显示数据</button>
+    <button onclick="test2()">测试2 - 显示alert</button>
+    
+    <div id="output"></div>
+    
+    <script>
+    console.log('页面加载成功');
+        
+        const currentLandlord = {
+            username: 'landlord1',
+            phone: '13800138000',
+            email: 'landlord1@xiaoyu.com'
+        };
+        
+        function test1() {
+            console.log('test1 被调用');
+            document.getElementById('output').innerHTML = 
+                'currentLandlord.phone = ' + currentLandlord.phone;
+        }
+        
+        function test2() {
+            console.log('test2 被调用');
+            alert('电话: ' + currentLandlord.phone + ', 邮箱: ' + currentLandlord.email);
+        }
+        
+        // 页面加载时自动显示
+        window.addEventListener('load', function() {
+            console.log('window.load 触发');
+            test1();
+        });
+    </script>
+</body>
+</html>

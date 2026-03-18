@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - 小鱼租房</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <main>
+            <section class="auth-section">
+                <div class="auth-container">
+                    <h2>用户注册</h2>
+                    <form id="register-form" class="auth-form">
+                        <div class="form-group">
+                            <label>账号</label>
+                            <input type="text" id="register-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>密码</label>
+                            <input type="password" id="register-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label>邮箱</label>
+                            <input type="email" id="register-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>邮箱验证码</label>
+                            <div class="verification-group">
+                                <input type="text" id="email-code" placeholder="输入验证码">
+                                <button type="button" class="btn btn-secondary" onclick="sendEmailCode()">发送验证码</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>用户类型</label>
+                            <select id="register-role" required>
+                                <option value="">请选择</option>
+                                <option value="tenant">租客</option>
+                                <option value="landlord">房东</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">注册</button>
+                    </form>
+                    <p>已有账号？<a href="/index.html">立即登录</a></p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // 页面加载时显示注册表单
+        document.addEventListener('DOMContentLoaded', function() {
+            // 显示注册表单
+            const registerSection = document.getElementById('register');
+            if (registerSection) {
+                registerSection.classList.remove('hidden');
+            }
+            
+            // 自动跳转到注册页面，所以直接显示注册表单
+            showPage('register');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>房源详情 - 小鱼租房</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/property-detail.css">
+</head>
+<body>
+    <div class="container">
+        <header class="detail-header">
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <h1>🐟 小鱼租房</h1>
+                </div>
+                <div class="nav-menu">
+                    <a href="index.html" class="nav-link">首页</a>
+                    <a href="index.html#search" class="nav-link">找房</a>
+                    <a href="#" class="nav-link" id="login-link">登录</a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="property-detail-main">
+            <div class="property-container">
+                <!-- 房源图片 -->
+                <section class="property-images">
+                    <div class="main-image">
+                        <img id="main-image" src="/images/default-house.jpg" alt="房源图片">
+                    </div>
+                    <div class="image-thumbnails" id="image-thumbnails"></div>
+                </section>
+
+                <!-- 房源基本信息 -->
+                <section class="property-info">
+                    <div class="property-header">
+                        <h1 id="property-title">房源标题</h1>
+                        <div class="property-price">
+                            <span id="property-price">¥0</span>
+                            <span class="price-unit">/月</span>
+                        </div>
+                    </div>
+
+                    <div class="property-details">
+                        <div class="detail-item">
+                            <span class="label">地址：</span>
+                            <span id="property-address">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">押金：</span>
+                            <span id="property-deposit">¥0</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">租房类型：</span>
+                            <span id="property-rent-type">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">租期：</span>
+                            <span id="property-rent-period">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">付款方式：</span>
+                            <span id="property-payment-method">--</span>
+                        </div>
+                    </div>
+
+                    <!-- 设施信息 -->
+                    <div class="property-facilities">
+                        <h3>房屋设施</h3>
+                        <div class="facilities-list" id="facilities-list"></div>
+                    </div>
+
+                    <!-- 附近交通 -->
+                    <div class="property-transport">
+                        <h3>附近交通</h3>
+                        <div class="transport-list" id="transport-list"></div>
+                    </div>
+
+                    <!-- 房源描述 -->
+                    <div class="property-description">
+                        <h3>房源描述</h3>
+                        <p id="property-description">--</p>
+                    </div>
+
+                    <!-- 房东信息 -->
+                    <div class="landlord-info">
+                        <h3>房东信息</h3>
+                        <div class="landlord-card">
+                            <div class="landlord-avatar">
+                                <img src="/images/default-avatar.png" alt="房东头像" id="landlord-avatar">
+                            </div>
+                            <div class="landlord-details">
+                                <h4 id="landlord-name">房东姓名</h4>
+                                <p>认证房东</p>
+                            </div>
+                            <div class="landlord-actions">
+                                <button class="btn btn-primary" onclick="openMessageDialog()">发送消息给房东</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 地图 -->
+                <section class="property-map">
+                    <h3>房源位置</h3>
+                    <div id="map-container">
+                        <div class="map-placeholder">
+                            <p>📍 房源位置地图</p>
+                            <p id="map-address">--</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- 发送消息对话框 -->
+    <div id="message-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>发送消息给房东</h3>
+                <button class="close-btn" onclick="closeMessageDialog()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="message-form">
+                    <div class="form-group">
+                        <label>收件人</label>
+                        <input type="text" id="message-recipient" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>消息内容</label>
+                        <textarea id="message-content" rows="4" placeholder="请输入您想对房东说的话..." required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">发送消息</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeMessageDialog()">取消</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/property-detail.js"></script>
+</body>
+</html>
